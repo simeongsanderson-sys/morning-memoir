@@ -3,9 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Morning Memoirs: their stories, in their own voice</title>
+<title>Morning Memoir: their stories, in their own voice</title>
 <meta name="claude:search" content="A phone-first four-step signup flow for a service that texts parents one question a day. Visitors pick whose stories to keep, enter a first name and start timing, leave an email, then see a one-time plan price and a checkout button. Like a quiz-style landing page for an Instagram ad.">
 <meta name="description" content="One question a day, texted to your mom or dad. They answer by voice. You keep their stories forever.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20120%20120%22%3E%3Crect%20width%3D%22120%22%20height%3D%22120%22%20rx%3D%2226%22%20fill%3D%22%23FFF8F0%22/%3E%3Cpath%20d%3D%22M26%2058%20A34%2034%200%200%201%2094%2058%20Z%22%20fill%3D%22%23F08A4B%22/%3E%3Cpath%20d%3D%22M10%2058%20H110%20M32%2076%20H88%20M44%2094%20H76%22%20stroke%3D%22%231E2A3A%22%20stroke-width%3D%2210%22%20stroke-linecap%3D%22round%22/%3E%3C/svg%3E">
 <script src="config.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
@@ -63,16 +64,16 @@ input:focus{border-color:var(--sun);outline:none}
 <div class="wrap">
   <header>
     <button class="back" id="back" hidden aria-label="Back">‹ Back</button>
-    <div class="brand" aria-label="Morning Memoirs">
-      <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="16" r="7" fill="#f08a4b"/><path d="M2 17h22" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M13 3v3M5 7l2 2M21 7l-2 2" stroke="#f08a4b" stroke-width="2" stroke-linecap="round"/></svg>
-      Morning Memoirs
+    <div class="brand" aria-label="Morning Memoir">
+      <svg width="28" height="28" viewBox="0 0 120 120" aria-hidden="true"><path d="M26 58 A34 34 0 0 1 94 58 Z" fill="#f08a4b"/><path d="M10 58 H110 M32 76 H88 M44 94 H76" stroke="currentColor" stroke-width="10" stroke-linecap="round"/></svg>
+      Morning Memoir
     </div>
     <span style="width:44px"></span>
   </header>
   <div class="bar" aria-hidden="true"><i id="bar"></i></div>
   <div class="step" id="step" aria-live="polite">Question 1 of 4</div>
   <main id="main"></main>
-  <footer class="fine" style="text-align:center;margin:32px 0 20px"><a href="privacy.html">Privacy</a> · Morning Memoirs by Decent Advice</footer>
+  <footer class="fine" style="text-align:center;margin:32px 0 20px"><a href="privacy.html">Privacy</a> · Morning Memoir by Decent Advice</footer>
 </div>
 <script>
 {
@@ -218,7 +219,7 @@ $("main").addEventListener("click", e => {
   }
   if (id === "share") {
     const url = location.href.split("?")[0] + "?utm_source=referral&utm_medium=share";
-    if (navigator.share) navigator.share({ title: "Morning Memoirs", text: "One question a day for your parents, answered in their own voice.", url }).catch(() => {});
+    if (navigator.share) navigator.share({ title: "Morning Memoir", text: "One question a day for your parents, answered in their own voice.", url }).catch(() => {});
     else if (navigator.clipboard) navigator.clipboard.writeText(url).then(() => { $("shared").textContent = "Link copied."; }).catch(() => {});
   }
   if (id === "switch") { A.plan = two() ? "one" : "two"; render(); }
