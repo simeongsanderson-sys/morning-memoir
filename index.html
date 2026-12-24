@@ -219,8 +219,10 @@ $("main").addEventListener("click", e => {
   }
   if (id === "share") {
     const url = location.href.split("?")[0] + "?utm_source=referral&utm_medium=share";
-    if (navigator.share) navigator.share({ title: "Morning Memoirs", text: "One question a day for your parents, answered in their own voice.", url }).catch(() => {});
-    else if (navigator.clipboard) navigator.clipboard.writeText(url).then(() => { $("shared").textContent = "Link copied."; }).catch(() => {});
+    const showLink = () => { $("shared").textContent = "Share this link: " + url; };
+    const copy = () => navigator.clipboard ? navigator.clipboard.writeText(url).then(() => { $("shared").textContent = "Link copied. Paste it anywhere."; }).catch(showLink) : showLink();
+    if (navigator.share) navigator.share({ title: "Morning Memoirs", text: "One question a day for your parents, answered in their own voice.", url }).catch((e) => { if (!e || e.name !== "AbortError") copy(); });
+    else copy();
   }
   if (id === "switch") { A.plan = two() ? "one" : "two"; render(); }
   if (id === "pay") {
