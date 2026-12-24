@@ -1,4 +1,4 @@
-// Morning Memoir funnel settings. Fill these in before going live.
+// Morning Memoirs funnel settings. Fill these in before going live.
 window.MM = {
   // true = founding-family waitlist (free signup, no checkout). false = Stripe checkout.
   WAITLIST: true,
