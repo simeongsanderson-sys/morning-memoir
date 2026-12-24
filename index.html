@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Morning Memoir: their stories, in their own voice</title>
+<meta name="claude:search" content="A phone-first four-step signup flow for a service that texts parents one question a day. Visitors pick whose stories to keep, enter a first name and start timing, leave an email, then see a one-time plan price and a checkout button. Like a quiz-style landing page for an Instagram ad.">
+<meta name="description" content="One question a day, texted to your mom or dad. They answer by voice. You keep their stories forever.">
+<script src="config.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbf7f2,#111a2e);--ink:light-dark(#18233d,#f3efe8);--soft:light-dark(#5a6478,#a8b2c4);--card:light-dark(#ffffff,#1a2540);--line:light-dark(#e6dccd,#2c3a5c);--sun:#f08a4b;--sunsoft:light-dark(#fde3d2,#4a2d22);--deep:light-dark(#18233d,#f3efe8);--ondeep:light-dark(#ffffff,#111a2e)}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Plus Jakarta Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.wrap{max-width:480px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;padding:calc(16px + env(safe-area-inset-top)) 20px calc(24px + env(safe-area-inset-bottom))}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px}
+.brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:17px;letter-spacing:-.01em}
+.brand svg{flex:none}
+.back{background:none;border:0;min-height:44px;min-width:44px;padding:0 4px;font-weight:700;color:var(--soft)}
+.back[hidden]{display:block;visibility:hidden}
+.bar{height:6px;border-radius:3px;background:var(--line);margin:12px 0 6px;overflow:hidden}
+.bar i{display:block;height:100%;width:25%;background:var(--sun);border-radius:3px;transition:width .3s}
+.step{font-size:14px;color:var(--soft);font-weight:700}
+main{flex:1;display:flex;flex-direction:column;padding-top:20px}
+h1:focus{outline:none}
+h1{font-size:clamp(28px,7.6vw,36px);line-height:1.12;letter-spacing:-.02em;margin:0 0 10px;font-weight:800}
+.sub{color:var(--soft);margin:0 0 24px}
+.opts{display:grid;gap:12px}
+.opt{display:flex;align-items:center;justify-content:space-between;width:100%;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:16px 18px;min-height:60px;font-size:18px;font-weight:700;transition:border-color .15s,background .15s}
+.opt::after{content:"";width:22px;height:22px;border-radius:50%;border:2px solid var(--line);flex:none;margin-left:12px}
+.opt[aria-pressed=true]{border-color:var(--sun);background:var(--sunsoft)}
+.opt[aria-pressed=true]::after{border-color:var(--sun);background:var(--sun);box-shadow:inset 0 0 0 4px var(--card)}
+label{display:block;font-weight:800;margin:0 0 8px;font-size:15px}
+.field{margin-bottom:18px}
+input[type=text],input[type=email],input[type=tel]{width:100%;font-size:18px;padding:15px 16px;min-height:56px;border-radius:14px;border:2px solid var(--line);background:var(--card)}
+input:focus{border-color:var(--sun);outline:none}
+.hint{font-size:14px;color:var(--soft);margin:8px 2px 0}
+.err{color:#c0392b;font-size:15px;font-weight:700;margin:8px 2px 0;min-height:1px}
+.cta{margin-top:auto;padding-top:24px}
+.go{width:100%;min-height:58px;border:0;border-radius:16px;background:var(--deep);color:var(--ondeep);font-size:18px;font-weight:800}
+.go:disabled{opacity:.45;cursor:not-allowed}
+.fine{font-size:13px;color:var(--soft);margin:12px 2px 0;line-height:1.45}
+.plan{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:18px;margin-bottom:18px}
+.plan .row{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.plan .name{font-weight:800;font-size:18px}
+.plan .price{font-weight:800;font-size:30px;letter-spacing:-.02em}
+.plan ul{margin:12px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.plan li{display:flex;gap:10px;font-size:16px}
+.plan li::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--sun);margin-top:9px}
+.samples{display:grid;gap:10px;margin:6px 0 4px}
+.sample{background:var(--sunsoft);border-radius:16px 16px 16px 6px;padding:12px 14px;font-size:16px;font-weight:600}
+.k{font-size:13px;font-weight:800;color:var(--soft);margin:18px 0 8px}
+.switch{background:none;border:0;padding:0;min-height:44px;color:var(--ink);text-decoration:underline;font-weight:700;font-size:15px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <button class="back" id="back" hidden aria-label="Back">‹ Back</button>
+    <div class="brand" aria-label="Morning Memoir">
+      <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="16" r="7" fill="#f08a4b"/><path d="M2 17h22" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M13 3v3M5 7l2 2M21 7l-2 2" stroke="#f08a4b" stroke-width="2" stroke-linecap="round"/></svg>
+      Morning Memoir
+    </div>
+    <span style="width:44px"></span>
+  </header>
+  <div class="bar" aria-hidden="true"><i id="bar"></i></div>
+  <div class="step" id="step" aria-live="polite">Question 1 of 4</div>
+  <main id="main"></main>
+  <footer class="fine" style="text-align:center;margin:32px 0 20px"><a href="privacy.html">Privacy</a> · Morning Memoir by Decent Advice</footer>
+</div>
+<script>
+{
+const cfg = window.MM || {};
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const q = new URLSearchParams(location.search);
+const utm = {};
+["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "fbclid"].forEach(k => { if (q.get(k)) utm[k] = q.get(k).slice(0, 200); });
+const leadId = (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2) + Math.random().toString(36).slice(2)).replace(/[^a-z0-9]/gi, "");
+const A = { who: "", name: "", when: "", email: "", phone: "", plan: "one" };
+let screen = 0;
+
+const WHO = ["Mom", "Dad", "Both parents", "A grandparent", "Someone else"];
+const WHEN = ["Right away", "For a birthday", "For a holiday", "Not sure yet"];
+const two = () => A.plan === "two";
+const theirName = () => A.name.trim() || (A.who === "Mom" || A.who === "Dad" ? A.who : "them");
+const possessive = n => n === "them" ? "their" : (/s$/i.test(n) ? n + "'" : n + "'s");
+
+// Optional Meta Pixel, only when an ID is set.
+if (cfg.PIXEL_ID) {
+  !function (f, b, e, v, n, t, s) { if (f.fbq) return; n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); }; if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = "2.0"; n.queue = []; t = b.createElement(e); t.async = !0; t.src = v; s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s); }(window, document, "script", "https://connect.facebook.net/en_US/fbevents.js");
+  fbq("init", cfg.PIXEL_ID); fbq("track", "PageView");
+}
+const track = (ev, data, eventID) => { try { if (window.fbq) fbq("track", ev, data || {}, eventID ? { eventID } : undefined); } catch (_) {} };
+
+function progress() {
+  const n = Math.min(screen, 3) + 1;
+  $("bar").style.width = (screen >= 4 ? 100 : n * 25) + "%";
+  $("step").textContent = screen === 5 ? "You're in" : screen === 4 ? (cfg.WAITLIST ? "Your founding price" : "Your plan") : `Question ${n} of 4`;
+  $("back").hidden = screen === 0 || screen === 5;
+}
+
+function options(list, key) {
+  return '<div class="opts" role="group">' + list.map(v => `<button class="opt" data-k="${key}" data-v="${esc(v)}" aria-pressed="${A[key] === v}">${esc(v)}</button>`).join("") + "</div>";
+}
+
+function render() {
+  progress();
+  const m = $("main");
+  if (screen === 0) m.innerHTML =
+    '<h1>Whose stories do you want to keep?</h1><p class="sub">One question a day by text. They answer in their own voice. You keep every story.</p>' + options(WHO, "who");
+  if (screen === 1) m.innerHTML =
+    `<h1>What's ${A.who === "Both parents" ? "one parent's" : "their"} first name?</h1><p class="sub">We'll use it in their daily question.</p>` +
+    `<div class="field"><label for="name">First name</label><input id="name" type="text" autocomplete="off" autocapitalize="words" maxlength="40" placeholder="${A.who === "Dad" ? "e.g. Robert" : "e.g. Linda"}" value="${esc(A.name)}"><p class="err" id="err" role="alert"></p></div>` +
+    '<div class="cta"><button class="go" id="next">Continue</button></div>';
+  if (screen === 2) m.innerHTML =
+    `<h1>When should ${esc(possessive(theirName()))} first question arrive?</h1><p class="sub">You can change the start date at setup.</p>` + options(WHEN, "when");
+  if (screen === 3) m.innerHTML =
+    '<h1>Where should we send your receipt and setup link?</h1><p class="sub">Next you\'ll see your plan and check out.</p>' +
+    `<div class="field"><label for="email">Your email</label><input id="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="you@example.com" value="${esc(A.email)}"><p class="err" id="err" role="alert"></p></div>` +
+    `<div class="field"><label for="phone">Your mobile number <span style="font-weight:600;color:var(--soft)">(optional)</span></label><input id="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(555) 555-0123" value="${esc(A.phone)}"><p class="err" id="perr" role="alert"></p><p class="hint">Only for setup help and your order. Never shared. Msg and data rates may apply; reply STOP to opt out.</p></div>` +
+    `<p class="fine">By continuing you agree to our <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a>.</p>` +
+    '<div class="cta"><button class="go" id="next">See my plan</button><p class="fine">Your parent is never contacted until they say yes to the first text.</p></div>';
+  if (screen === 5) {
+    m.innerHTML =
+      `<h1>You're a founding family.</h1><p class="sub">We'll email ${esc(A.email)} as soon as founding spots open, with your locked-in price of $${two() ? 149 : 99}.</p>` +
+      '<div class="plan"><div class="name" style="margin-bottom:8px">While you wait</div><ul><li>Ask them one of the sample questions at dinner tonight. Watch what happens.</li><li>Know someone who would love this for their parents? Share this page.</li></ul></div>' +
+      '<div class="cta"><button class="go" id="share">Share with a friend</button><p class="fine" id="shared" aria-live="polite"></p></div>';
+  }
+  if (screen === 4) {
+    const n = theirName(), price = two() ? 149 : 99;
+    const samples = [
+      `Good morning${n === "them" ? "" : ", " + n}! What's the best advice your mother ever gave you?`,
+      "Tell me about the house you grew up in.",
+      "What song takes you right back to being young?"
+    ];
+    m.innerHTML =
+      `<h1>${A.who === "Both parents" && two() ? "Your parents'" : esc(possessive(n) === "their" ? "Their" : possessive(n))} year of stories</h1>` +
+      `<div class="plan"><div class="row"><span class="name">${two() ? "Two parents" : "One person"} · 12 months</span><span class="price">$${price}</span></div>` +
+      '<ul><li>365 questions, one text every morning</li><li>They answer by voice or by typing, no app to install</li><li>Every answer written out, saved and shared with family</li><li>One-time payment, no subscription</li></ul></div>' +
+      `<button class="switch" id="switch">${two() ? "Just one person? $99" : "Add a second parent for $149 total"}</button>` +
+      `<div class="k">What ${esc(n === "them" ? "they'll" : n + " will")} get</div><div class="samples">${samples.map(s => `<div class="sample">${esc(s)}</div>`).join("")}</div>` +
+      (cfg.WAITLIST
+        ? `<div class="cta"><button class="go" id="pay">Reserve my founding spot, free</button><p class="err" id="err" role="alert"></p><p class="fine">No payment today. Founding families lock in this price and get first access when spots open.</p></div>`
+        : `<div class="cta"><button class="go" id="pay">Continue to secure checkout</button><p class="err" id="err" role="alert"></p><p class="fine">Payment by Stripe. Questions start on the date you pick at setup.</p></div>`);
+  }
+}
+
+// No-loss lead saving: each signup is queued on the phone first, sent, and only removed
+// once the server answers ok:true. Failures retry with backoff, and anything still
+// pending is resent the next time the page opens. The server dedupes, so resends are safe.
+const QKEY = "mm_pending_v1";
+const readQ = () => { try { return JSON.parse(localStorage.getItem(QKEY) || "[]"); } catch (_) { return []; } };
+const writeQ = q => { try { localStorage.setItem(QKEY, JSON.stringify(q.slice(-20))); } catch (_) {} };
+let memQ = [];
+function queue(item) { memQ.push(item); const q = readQ().filter(x => x.id !== item.id); q.push(item); writeQ(q); }
+function done(id) { memQ = memQ.filter(x => x.id !== id); writeQ(readQ().filter(x => x.id !== id)); }
+async function sendOne(item) {
+  const r = await fetch(cfg.LEAD_API, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: item.body, keepalive: true });
+  const j = await r.json();
+  if (j && j.ok) { done(item.id); return true; }
+  if (j && /^bad/.test(j.error || "")) { done(item.id); return true; }   // rejected input: retrying won't help
+  return false;
+}
+async function deliver(item) {
+  for (let i = 0; i < 6; i++) {
+    try { if (await sendOne(item)) return true; } catch (_) {}
+    await new Promise(r => setTimeout(r, Math.min(1000 * 2 ** i, 15000)));
+  }
+  return false;   // stays queued; flushed on next visit
+}
+function saveLead(stage) {
+  if (!cfg.LEAD_API) return Promise.resolve();
+  const body = JSON.stringify({ leadId, stage, ...A, utm, ua: navigator.userAgent.slice(0, 200), page: location.href.split("?")[0] });
+  const item = { id: leadId + "_" + stage, body };
+  queue(item);
+  return deliver(item);
+}
+function flushPending() { if (cfg.LEAD_API) readQ().forEach(item => deliver(item)); }
+window.addEventListener("pagehide", () => {
+  const q = readQ();
+  if (cfg.LEAD_API && navigator.sendBeacon) q.forEach(item => navigator.sendBeacon(cfg.LEAD_API, new Blob([item.body], { type: "text/plain;charset=utf-8" })));
+});
+flushPending();
+
+function err(msg) { const e = $("err"); if (e) e.textContent = msg; }
+function go(n) { screen = n; render(); window.scrollTo(0, 0); const f = document.querySelector("#main input"); if (f) f.focus({ preventScroll: true }); else $("main").querySelector("h1")?.setAttribute("tabindex", "-1"), $("main").querySelector("h1")?.focus({ preventScroll: true }); }
+
+$("main").addEventListener("click", e => {
+  const opt = e.target.closest(".opt");
+  if (opt) {
+    A[opt.dataset.k] = opt.dataset.v;
+    if (opt.dataset.k === "who") A.plan = opt.dataset.v === "Both parents" ? "two" : "one";
+    document.querySelectorAll(".opt").forEach(b => b.setAttribute("aria-pressed", b === opt));
+    setTimeout(() => go(screen + 1), 180);
+    return;
+  }
+  const id = e.target.closest("button")?.id;
+  if (id === "next" && screen === 1) {
+    const v = $("name").value.trim();
+    if (!v) return err("Please add a first name.");
+    A.name = v.slice(0, 40); go(2);
+  }
+  if (id === "next" && screen === 3) {
+    const em = $("email").value.trim(), ph = $("phone").value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)) return err("Please enter a valid email address.");
+    $("err").textContent = ""; $("perr").textContent = "";
+    if (ph && ph.replace(/\D/g, "").length < 10) { $("perr").textContent = "That phone number looks short. Leave it blank if you prefer."; return; }
+    A.email = em; A.phone = ph;
+    saveLead("lead"); track("Lead", { content_name: two() ? "two" : "one" }, leadId + "_lead");
+    go(4);
+  }
+  if (id === "share") {
+    const url = location.href.split("?")[0] + "?utm_source=referral&utm_medium=share";
+    if (navigator.share) navigator.share({ title: "Morning Memoir", text: "One question a day for your parents, answered in their own voice.", url }).catch(() => {});
+    else if (navigator.clipboard) navigator.clipboard.writeText(url).then(() => { $("shared").textContent = "Link copied."; }).catch(() => {});
+  }
+  if (id === "switch") { A.plan = two() ? "one" : "two"; render(); }
+  if (id === "pay") {
+    const link = two() ? cfg.STRIPE_TWO : cfg.STRIPE_ONE;
+    if (cfg.WAITLIST) { saveLead("waitlist"); track("CompleteRegistration", { value: two() ? 149 : 99, currency: "USD" }, leadId + "_waitlist"); return go(5); }
+    if (!link) return err("Checkout isn't open yet. We saved your spot and will email you.");
+    track("InitiateCheckout", { value: two() ? 149 : 99, currency: "USD" });
+    saveLead("checkout");
+    const u = new URL(link);
+    u.searchParams.set("prefilled_email", A.email);
+    u.searchParams.set("client_reference_id", leadId);
+    location.href = u.toString();
+  }
+});
+$("main").addEventListener("keydown", e => { if (e.key === "Enter" && e.target.matches("input")) { e.preventDefault(); $("next")?.click(); } });
+$("back").addEventListener("click", () => go(Math.max(0, screen - 1)));
+render();
+}
+</script>
+</body>
+</html>
