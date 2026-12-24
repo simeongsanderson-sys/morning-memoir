@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Morning Memoir: their stories, in their own voice</title>
+<title>Morning Memoirs: their stories, in their own voice</title>
 <meta name="claude:search" content="A phone-first four-step signup flow for a service that texts parents one question a day. Visitors pick whose stories to keep, enter a first name and start timing, leave an email, then see a one-time plan price and a checkout button. Like a quiz-style landing page for an Instagram ad.">
 <meta name="description" content="One question a day, texted to your mom or dad. They answer by voice. You keep their stories forever.">
 <script src="config.js"></script>
@@ -63,16 +63,16 @@ input:focus{border-color:var(--sun);outline:none}
 <div class="wrap">
   <header>
     <button class="back" id="back" hidden aria-label="Back">‹ Back</button>
-    <div class="brand" aria-label="Morning Memoir">
+    <div class="brand" aria-label="Morning Memoirs">
       <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="16" r="7" fill="#f08a4b"/><path d="M2 17h22" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M13 3v3M5 7l2 2M21 7l-2 2" stroke="#f08a4b" stroke-width="2" stroke-linecap="round"/></svg>
-      Morning Memoir
+      Morning Memoirs
     </div>
     <span style="width:44px"></span>
   </header>
   <div class="bar" aria-hidden="true"><i id="bar"></i></div>
   <div class="step" id="step" aria-live="polite">Question 1 of 4</div>
   <main id="main"></main>
-  <footer class="fine" style="text-align:center;margin:32px 0 20px"><a href="privacy.html">Privacy</a> · Morning Memoir by Decent Advice</footer>
+  <footer class="fine" style="text-align:center;margin:32px 0 20px"><a href="privacy.html">Privacy</a> · Morning Memoirs by Decent Advice</footer>
 </div>
 <script>
 {
@@ -218,7 +218,7 @@ $("main").addEventListener("click", e => {
   }
   if (id === "share") {
     const url = location.href.split("?")[0] + "?utm_source=referral&utm_medium=share";
-    if (navigator.share) navigator.share({ title: "Morning Memoir", text: "One question a day for your parents, answered in their own voice.", url }).catch(() => {});
+    if (navigator.share) navigator.share({ title: "Morning Memoirs", text: "One question a day for your parents, answered in their own voice.", url }).catch(() => {});
     else if (navigator.clipboard) navigator.clipboard.writeText(url).then(() => { $("shared").textContent = "Link copied."; }).catch(() => {});
   }
   if (id === "switch") { A.plan = two() ? "one" : "two"; render(); }

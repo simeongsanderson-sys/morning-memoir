@@ -1,3 +1,3 @@
-# Morning Memoir
+# Morning Memoirs
 
-Signup page for the Morning Memoir founding-family waitlist.
+Signup page for the Morning Memoirs founding-family waitlist.
