@@ -122,7 +122,7 @@ function render() {
   if (screen === 2) m.innerHTML =
     `<h1>When should ${esc(possessive(theirName()))} first question arrive?</h1><p class="sub">You can change the start date at setup.</p>` + options(WHEN, "when");
   if (screen === 3) m.innerHTML =
-    '<h1>Where should we send your receipt and setup link?</h1><p class="sub">Next you\'ll see your plan and check out.</p>' +
+    (cfg.WAITLIST ? '<h1>Where should we save your founding spot?</h1><p class="sub">Next you\'ll see your founding price. No payment today.</p>' : '<h1>Where should we send your receipt and setup link?</h1><p class="sub">Next you\'ll see your plan and check out.</p>') +
     `<div class="field"><label for="email">Your email</label><input id="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="you@example.com" value="${esc(A.email)}"><p class="err" id="err" role="alert"></p></div>` +
     `<div class="field"><label for="phone">Your mobile number <span style="font-weight:600;color:var(--soft)">(optional)</span></label><input id="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(555) 555-0123" value="${esc(A.phone)}"><p class="err" id="perr" role="alert"></p><p class="hint">Only for setup help and your order. Never shared. Msg and data rates may apply; reply STOP to opt out.</p></div>` +
     `<p class="fine">By continuing you agree to our <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a>.</p>` +
